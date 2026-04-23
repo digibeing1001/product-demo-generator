@@ -1,0 +1,90 @@
+# Product Demo Generator Configuration v3.1
+# Doubao Seedream models via Volcano Engine Ark API
+
+image_generation:
+  # ── Provider: Doubao / Volcano Engine ──
+  provider: "volcano"
+  endpoint: "https://ark.cn-beijing.volces.com/api/v3"
+  
+  # Available models (choose one):
+  #   Doubao-Seedream-5.0-lite  — Best quality, supports ref images + web search (RECOMMENDED)
+  #   Doubao-Seedream-4.5       — High quality, 2K/4K, supports ref images
+  #   Doubao-Seedream-4.0       — Good quality, 1K/2K/4K, fast, supports ref images
+  model: "Doubao-Seedream-5.0-lite"
+  
+  # API Key — set via env var (recommended) or paste directly
+  # Use: python scripts/generate.py --save-key "your-key"
+  api_key: "${VOLCANO_API_KEY}"
+
+  # ── Image Settings ──
+  default_size: "2048x2048"
+  output_format: "png"
+  response_format: "url"
+  watermark: false
+
+  # ── Scale Parameters ──
+  # For 图生图 (image-to-image) with user reference
+  # 0.3 = very faithful to reference, 0.7 = mostly text-driven
+  scale: 0.5
+
+  # For 一致性链路 (consistency chain) — lower to prevent product drift
+  # Recommended: 0.3-0.4 to keep product identical across renders
+  chain_scale: 0.35
+
+  # Output
+  output_dir: "./generated"
+  save_prompt: true
+
+# ── Consistency Chain Settings ──
+consistency_chain:
+  # Enable auto-chaining: after first render, use its URL as reference for next
+  enabled: true
+  # Maximum chain length before recommending a fresh start (to prevent drift)
+  max_chain_length: 5
+  # Scale for chain mode (overrides image_generation.scale when --chain flag is used)
+  chain_scale: 0.35
+
+# ── Reference Image Settings ──
+reference_images:
+  max_images: 6
+  max_file_size_mb: 10
+  supported_formats: ["png", "jpg", "jpeg", "webp", "bmp", "tiff"]
+
+# ── Consistency Settings ──
+consistency:
+  strict_mode: true
+  auto_inject_pif: true
+  verify_materials: true
+
+# ── Style Presets ──
+style_presets:
+  luxury:
+    lighting: "dramatic chiaroscuro with gold accent reflections"
+    background: "deep charcoal gradient with subtle bokeh"
+    mood: "premium, exclusive, high-end editorial"
+    color_grade: "warm tones, rich contrast"
+
+  minimal:
+    lighting: "soft diffused studio light, minimal shadows"
+    background: "pure white or very light gray seamless"
+    mood: "clean, Scandinavian, Apple-style"
+    color_grade: "neutral, slightly cool"
+
+  tech:
+    lighting: "cool blue rim light with warm fill"
+    background: "dark gradient with subtle tech grid or abstract particles"
+    mood: "futuristic, cutting-edge, cyber"
+    color_grade: "teal and orange contrast"
+
+  natural:
+    lighting: "golden hour natural sunlight"
+    background: "soft-focus natural environment"
+    mood: "lifestyle, approachable, organic"
+    color_grade: "warm natural tones"
+
+# ── Default Prompt Boosters ──
+boosters:
+  quality: "ultra-detailed, photorealistic, 8K resolution, professional product photography"
+  technical: "sharp focus, accurate proportions, studio lighting, octane render, clean composition"
+  negative: "deformed, blurry, low quality, distorted proportions, extra elements, floating parts, unrealistic physics, watermark, text error, logo distortion, changed material, wrong color, inconsistent design"
+  chain_negative: "different product, changed shape, wrong proportions, color shift, material change, product drift"
